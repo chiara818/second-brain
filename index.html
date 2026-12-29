@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ef">
+<title>Second Brain — Espace personnel</title>
+<style>
+:root{--bg:#f5f3ef;--panel:#fffefa;--ink:#292a28;--muted:#777872;--line:#e8e5de;--accent:#596b60;--accent2:#e8eee8;--warm:#f0e8dc;--danger:#9a5b50;--shadow:0 8px 28px rgba(35,38,32,.05)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+aside{background:#eeece6;border-right:1px solid var(--line);padding:26px 16px;position:sticky;top:0;height:100vh}
+.brand{font-size:19px;font-weight:750;letter-spacing:.09em;padding:0 12px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.16em;margin-top:2px}
+.nav{margin-top:34px;display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#50524d}.nav button.active,.nav button:hover{background:#fffefa;color:var(--ink)}.nav .ico{display:inline-block;width:27px;color:var(--accent)}
+.side-note{position:absolute;bottom:22px;left:26px;right:26px;color:var(--muted);font-size:12px}
+main{padding:38px clamp(20px,5vw,66px);max-width:1200px;width:100%;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}h1{font-size:30px;line-height:1.2;margin:5px 0 4px;font-weight:650}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);margin:0}.date{font-size:13px;color:var(--muted)}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow);min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+.big{font-size:27px;font-weight:650}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.stack{display:grid;gap:10px}
+.pill{display:inline-flex;padding:4px 9px;border-radius:30px;background:var(--accent2);color:var(--accent);font-size:11px;font-weight:650}.pill.warm{background:var(--warm);color:#80664c}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 11px;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:#91a294}textarea{resize:vertical;min-height:90px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 13px;color:var(--ink)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.small{padding:5px 9px;font-size:12px}.btn.danger{color:var(--danger)}
+.formrow{display:flex;gap:8px}.formrow>*{min-width:0}.formrow input{flex:1}
+.task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.task input[type=checkbox]{width:17px;margin-top:3px;accent-color:var(--accent)}.task.done .taskname{text-decoration:line-through;color:var(--muted)}.taskname{flex:1;overflow-wrap:anywhere}.taskmeta{font-size:11px;color:var(--muted)}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:11px;color:var(--muted);font-size:13px;text-align:center}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 0 13px}.section-head:first-child{margin-top:0}
+.quicklinks{display:flex;gap:8px;flex-wrap:wrap}.quicklinks button{background:#f3f2ed;border:0;border-radius:9px;padding:9px 11px;color:#4d514b}
+.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+.progress{height:7px;background:#eeece6;border-radius:20px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:var(--accent);border-radius:20px}
+.note{background:#f5f3ed;border-radius:11px;padding:13px;color:#66695f;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:11px;text-align:center}
+.mobiletop{display:none}
+@media(max-width:760px){.app{display:block}aside{position:fixed;z-index:5;top:auto;bottom:0;height:auto;width:100%;padding:7px 6px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);background:#f8f7f3}.brand,.side-note{display:none}.nav{display:flex;justify-content:space-around;gap:2px;margin:0}.nav button{font-size:10px;text-align:center;padding:7px 4px;flex:1}.nav .ico{display:block;width:auto;font-size:17px}main{padding:25px 16px 100px}header{margin-bottom:20px}h1{font-size:26px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.date{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="brand">SECOND BRAIN<small>TON ESPACE PERSONNEL</small></div>
+<nav class="nav" id="nav">
+<button class="active" data-page="home"><span class="ico">⌂</span>Accueil</button>
+<button data-page="tasks"><span class="ico">✓</span>Tâches</button>
+<button data-page="study"><span class="ico">▤</span>Études</button>
+<button data-page="projects"><span class="ico">◇</span>Projets</button>
+<button data-page="journal"><span class="ico">♡</span>Journal</button>
+<button data-page="wellbeing"><span class="ico">☼</span>Bien-être</button>
+<button data-page="profile"><span class="ico">☰</span>Profil</button>
+</nav>
+<div class="side-note">Un endroit pour déposer ce que tu as en tête. Pas besoin de tout faire aujourd'hui.</div>
+</aside>
+<main>
+<header><div><div class="eyebrow">Ton espace personnel</div><h1 id="pageTitle">Bonjour.</h1><p class="sub" id="pageSub">On avance une chose à la fois.</p></div><div class="date" id="today"></div></header>
+
+<section class="page active" id="home">
+<div class="grid">
+<div class="card span-8">
+<div class="row between"><h2>Ton point de départ</h2><span class="pill">Aujourd'hui</span></div>
+<p class="muted">Choisis une priorité. Le reste peut attendre.</p>
+<select id="dailyFocus"><option>Études</option><option>Organisation</option><option>Bien-être</option><option>Famille</option><option>Travail</option><option>Projets personnels</option></select>
+<div class="section-head"><h3>Ta prochaine action</h3><span class="muted">Une seule suffit</span></div>
+<div id="nextTask" class="note">Ajoute une tâche dans l'espace « Tâches » pour la voir apparaître ici.</div>
+</div>
+<div class="card span-4"><h2>Ton espace, en bref</h2><div class="listitem"><div class="muted">Tâches à faire</div><div class="big" id="taskCount">0</div></div><div class="listitem"><div class="muted">Projets actifs</div><div class="big" id="projectCount">0</div></div><div class="listitem"><div class="muted">Entrées de journal</div><div class="big" id="journalCount">0</div></div></div>
+<div class="card span-7"><div class="row between"><h2>À ne pas oublier</h2><button class="btn small" data-go="tasks">Voir les tâches</button></div><div id="homeTasks"></div></div>
+<div class="card span-5"><h2>Accès rapide</h2><div class="quicklinks"><button data-go="journal">＋ Déposer mes pensées</button><button data-go="tasks">＋ Ajouter une tâche</button><button data-go="wellbeing">☼ Faire mon point énergie</button><button data-go="projects">◇ Capturer une idée</button></div><div class="note" style="margin-top:14px">Rappel : ton organisation doit t'aider, pas devenir une tâche supplémentaire.</div></div>
+</div>
+</section>
+
+<section class="page" id="tasks">
+<div class="card">
+<h2>Boîte de réception des tâches</h2><p class="muted">Écris tout ce que tu veux sortir de ta tête. On pourra préciser les priorités ensuite.</p>
+<form id="taskForm" class="stack"><input id="taskInput" placeholder="Ex. Refaire les exercices 1 à 5 de chimie" required><div class="formrow"><select id="taskPriority"><option value="À faire">À faire</option><option value="Important">Important</option><option value="Urgent">Urgent</option></select><input id="taskDue" type="date" aria-label="Date limite"><button class="btn primary">Ajouter</button></div></form>
+<div class="section-head"><h3>Ta liste</h3><button class="btn small" id="clearDone">Effacer les terminées</button></div><div id="taskList"></div>
+</div>
+</section>
+
+<section class="page" id="study">
+<div class="grid">
+<div class="card span-12"><h2>Espace universitaire</h2><p class="muted">Un suivi simple pour tes cours, tes chapitres et tes examens.</p>
+<form id="studyForm" class="stack"><input id="studyName" placeholder="Matière ou chapitre (ex. Mathématiques — dérivées)" required><div class="formrow"><select id="studyStatus"><option>À commencer</option><option>En cours</option><option>À revoir</option><option>Maîtrisé</option></select><input id="studyDate" type="date" aria-label="Date d'examen ou échéance"><button class="btn primary">Ajouter</button></div></form>
+<div class="section-head"><h3>Mon suivi</h3></div><div id="studyList"></div></div>
+<div class="card span-12"><h3>Ma méthode de révision</h3><div class="note">1. Choisir un chapitre précis. 2. Faire un petit bloc de travail. 3. Corriger et noter ce qui bloque. 4. Revenir sur les erreurs. Une séance imparfaite compte aussi.</div></div>
+</div>
+</section>
+
+<section class="page" id="projects">
+<div class="card"><h2>Idées et projets</h2><p class="muted">Capture une idée sans t'engager à la réaliser maintenant.</p>
+<form id="projectForm" class="stack"><input id="projectName" placeholder="Nom de l'idée ou du projet" required><div class="formrow"><select id="projectStatus"><option>Idée</option><option>À explorer</option><option>En cours</option><option>En attente</option><option>Terminé</option></select><button class="btn primary">Enregistrer</button></div></form><div class="section-head"><h3>Mon inventaire</h3></div><div id="projectList"></div></div>
+</section>
+
+<section class="page" id="journal">
+<div class="card"><h2>Déposer ce que tu as en tête</h2><p class="muted">Pas besoin de bien écrire, ni de trouver tout de suite ce que tu ressens.</p>
+<form id="journalForm" class="stack"><select id="journalMood"><option>Je ne sais pas trop</option><option>Bien</option><option>Calme</option><option>Stressée</option><option>En colère</option><option>Triste</option><option>Débordée</option><option>Contente</option></select><textarea id="journalText" placeholder="Qu'est-ce qui occupe ton esprit aujourd'hui ?" required></textarea><button class="btn primary">Enregistrer mon entrée</button></form><div class="section-head"><h3>Mes dernières entrées</h3></div><div id="journalList"></div></div>
+</section>
+
+<section class="page" id="wellbeing">
+<div class="card"><h2>Point énergie & bien-être</h2><p class="muted">Un relevé rapide, sans jugement. Ce suivi ne remplace pas ton suivi médical.</p>
+<form id="wellForm" class="stack">
+<label>Énergie <select id="energy"><option>1 — Très basse</option><option>2 — Basse</option><option selected>3 — Moyenne</option><option>4 — Bonne</option><option>5 — Très bonne</option></select></label>
+<label>Humeur <select id="mood"><option>Neutre</option><option>Bonne</option><option>Basse</option><option>Anxieuse</option><option>Irritable</option><option>Variable</option></select></label>
+<label>Sommeil <select id="sleep"><option>Insuffisant</option><option selected>Moyen</option><option>Bon</option><option>Très bon</option></select></label>
+<label>Concentration <select id="concentration"><option>Difficile</option><option>Moyenne</option><option>Bonne</option><option>Très bonne</option></select></label>
+<label>Appétit <select id="appetite"><option>Habituel</option><option>Diminué</option><option>Augmenté</option><option>Variable</option></select></label>
+<label>Note facultative <textarea id="wellNote" placeholder="Heure de prise déclarée, effet ressenti, fatigue, irritabilité…"></textarea></label>
+<button class="btn primary">Enregistrer mon point</button>
+</form><div class="section-head"><h3>Historique récent</h3></div><div id="wellList"></div>
+<div class="note" style="margin-top:15px">Les doses et horaires de médicaments ne sont pas préremplis comme consignes. Si tu souhaites les noter, indique-les dans tes observations et vérifie toujours les informations avec ta prescription.</div></div>
+</section>
+
+<section class="page" id="profile">
+<div class="grid">
+<div class="card span-12"><h2>Mon profil de référence</h2><p class="muted">Un espace privé à compléter selon tes besoins. Aucun renseignement personnel n'est prérempli dans cette version publique.</p><div class="stack">
+<div><span class="pill">Mes objectifs</span><p>Ajoute ici les objectifs que tu souhaites garder en tête.</p></div>
+<div><span class="pill">Mes préférences</span><p>Note les méthodes, habitudes et formats qui t'aident au quotidien.</p></div>
+<div><span class="pill">Mes centres d'intérêt</span><p>Garde ici les sujets et activités que tu souhaites explorer.</p></div>
+<div><span class="pill">Mes repères</span><p>Ajoute les informations pratiques que tu veux retrouver facilement.</p></div>
+</div></div>
+<div class="card span-6"><h3>Sauvegarde de tes données</h3><p class="muted">Tes informations sont enregistrées dans le stockage local de ce navigateur, sur cet appareil.</p><div class="stack"><button class="btn" id="exportData">Exporter une sauvegarde JSON</button><label class="btn" style="text-align:center">Importer une sauvegarde<input type="file" id="importData" accept=".json,application/json" hidden></label><button class="btn danger" id="resetData">Réinitialiser les données</button></div></div>
+<div class="card span-6"><h3>Important</h3><p class="muted">Cette première version fonctionne sans compte ni serveur. Elle ne synchronise pas automatiquement tes données entre téléphone et ordinateur. Garde une sauvegarde exportée dans un endroit sûr.</p></div>
+</div>
+</section>
+<footer>SECOND BRAIN · Une chose à la fois · Tes données restent dans ton navigateur</footer>
+</main>
+</div>
+<script>
+const KEY='secondBrain_v1';
+const initial={focus:'Études',tasks:[],studies:[],projects:[],journal:[],wellbeing:[]};
+let data=load();
+function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(initial)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateFmt(d){if(!d)return '';return new Date(d+'T12:00:00').toLocaleDateString('fr-CH',{day:'2-digit',month:'short',year:'numeric'})}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));let titles={home:['Bonjour.','On avance une chose à la fois.'],tasks:['Mes tâches','Tout sortir de ta tête, puis choisir.'],study:['Mes études','Des étapes concrètes, pas des montagnes.'],projects:['Mes projets','Toutes tes idées ont leur place.'],journal:['Mon journal','Tu peux déposer tes pensées ici.'],wellbeing:['Mon bien-être','Observer sans juger.'],profile:['Mon profil','Ta base de référence évolutive.']};document.getElementById('pageTitle').textContent=titles[page][0];document.getElementById('pageSub').textContent=titles[page][1];}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.getElementById('today').textContent=new Date().toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('dailyFocus').value=data.focus;
+document.getElementById('dailyFocus').addEventListener('change',e=>{data.focus=e.target.value;save()});
+document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();data.tasks.unshift({id:Date.now(),name:taskInput.value.trim(),priority:taskPriority.value,due:taskDue.value,done:false});taskInput.value='';taskDue.value='';save()});
+document.getElementById('clearDone').onclick=()=>{data.tasks=data.tasks.filter(t=>!t.done);save()};
+document.getElementById('studyForm').addEventListener('submit',e=>{e.preventDefault();data.studies.unshift({id:Date.now(),name:studyName.value.trim(),status:studyStatus.value,date:studyDate.value});studyName.value='';studyDate.value='';save()});
+document.getElementById('projectForm').addEventListener('submit',e=>{e.preventDefault();data.projects.unshift({id:Date.now(),name:projectName.value.trim(),status:projectStatus.value});projectName.value='';save()});
+document.getElementById('journalForm').addEventListener('submit',e=>{e.preventDefault();data.journal.unshift({id:Date.now(),mood:journalMood.value,text:journalText.value.trim(),date:new Date().toISOString()});journalText.value='';save()});
+document.getElementById('wellForm').addEventListener('submit',e=>{e.preventDefault();data.wellbeing.unshift({id:Date.now(),date:new Date().toISOString(),energy:energy.value,mood:mood.value,sleep:sleep.value,concentration:concentration.value,appetite:appetite.value,note:wellNote.value.trim()});wellNote.value='';save()});
+function removeItem(arr,id){data[arr]=data[arr].filter(x=>x.id!==id);save()}
+function render(){
+taskCount.textContent=data.tasks.filter(t=>!t.done).length;projectCount.textContent=data.projects.filter(p=>p.status==='En cours').length;journalCount.textContent=data.journal.length;
+homeTasks.innerHTML=data.tasks.filter(t=>!t.done).slice(0,5).map(t=>`<div class="task"><input type="checkbox" data-task="${t.id}"><div class="taskname">${esc(t.name)}<div class="taskmeta">${esc(t.priority)} ${t.due?' · '+dateFmt(t.due):''}</div></div></div>`).join('')||'<div class="empty">Rien à afficher. Tu peux souffler.</div>';
+let next=data.tasks.find(t=>!t.done);nextTask.textContent=next?next.name:'Aucune prochaine action pour le moment. Ajoute une tâche si quelque chose te préoccupe.';
+taskList.innerHTML=data.tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><div class="taskname">${esc(t.name)}<div class="taskmeta">${esc(t.priority)} ${t.due?' · Échéance : '+dateFmt(t.due):''}</div></div><button class="btn small danger" data-remove-task="${t.id}">×</button></div>`).join('')||'<div class="empty">Ta liste est vide. Ajoute une première tâche.</div>';
+studyList.innerHTML=data.studies.map(s=>`<div class="listitem"><div class="row between"><strong>${esc(s.name)}</strong><button class="btn small danger" data-remove-study="${s.id}">×</button></div><div class="row between muted"><span>${esc(s.status)}</span><span>${dateFmt(s.date)}</span></div><div style="margin-top:8px"><select data-study-status="${s.id}">${['À commencer','En cours','À revoir','Maîtrisé'].map(x=>`<option ${x===s.status?'selected':''}>${x}</option>`).join('')}</select></div></div>`).join('')||'<div class="empty">Ajoute une matière ou un chapitre pour commencer.</div>';
+projectList.innerHTML=data.projects.map(p=>`<div class="listitem"><div class="row between"><strong>${esc(p.name)}</strong><button class="btn small danger" data-remove-project="${p.id}">×</button></div><select data-project-status="${p.id}">${['Idée','À explorer','En cours','En attente','Terminé'].map(x=>`<option ${x===p.status?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')||'<div class="empty">Tes idées peuvent commencer ici, même si elles restent des idées.</div>';
+journalList.innerHTML=data.journal.slice(0,12).map(j=>`<div class="listitem"><div class="row between"><span class="pill">${esc(j.mood)}</span><span class="muted">${new Date(j.date).toLocaleString('fr-CH')}</span></div><p style="white-space:pre-wrap">${esc(j.text)}</p><button class="btn small danger" data-remove-journal="${j.id}">Supprimer</button></div>`).join('')||'<div class="empty">Aucune entrée pour le moment.</div>';
+wellList.innerHTML=data.wellbeing.slice(0,12).map(w=>`<div class="listitem"><div class="row between"><strong>${new Date(w.date).toLocaleString('fr-CH')}</strong><span class="pill">${esc(w.energy)}</span></div><div class="muted">Humeur : ${esc(w.mood)} · Sommeil : ${esc(w.sleep)} · Concentration : ${esc(w.concentration)} · Appétit : ${esc(w.appetite)}</div>${w.note?`<p>${esc(w.note)}</p>`:''}<button class="btn small danger" data-remove-well="${w.id}">Supprimer</button></div>`).join('')||'<div class="empty">Tes points de suivi apparaîtront ici.</div>';
+}
+document.addEventListener('change',e=>{let el=e.target;if(el.dataset.task){let t=data.tasks.find(x=>x.id==el.dataset.task);if(t)t.done=el.checked;save()}if(el.dataset.studyStatus){let s=data.studies.find(x=>x.id==el.dataset.studyStatus);if(s)s.status=el.value;save()}if(el.dataset.projectStatus){let p=data.projects.find(x=>x.id==el.dataset.projectStatus);if(p)p.status=el.value;save()}});
+document.addEventListener('click',e=>{let el=e.target;if(el.dataset.removeTask)removeItem('tasks',+el.dataset.removeTask);if(el.dataset.removeStudy)removeItem('studies',+el.dataset.removeStudy);if(el.dataset.removeProject)removeItem('projects',+el.dataset.removeProject);if(el.dataset.removeJournal)removeItem('journal',+el.dataset.removeJournal);if(el.dataset.removeWell)removeItem('wellbeing',+el.dataset.removeWell)});
+document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='second-brain-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importData').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let v=JSON.parse(await f.text());if(!v||typeof v!=='object')throw Error();data={...initial,...v};save();alert('Sauvegarde importée.')}catch(err){alert('Fichier de sauvegarde invalide.')}};
+document.getElementById('resetData').onclick=()=>{if(confirm('Supprimer toutes les données enregistrées dans ce navigateur ? Cette action est irréversible.')){data=structuredClone(initial);save()}};
+render();
+</script>
+</body></html>
